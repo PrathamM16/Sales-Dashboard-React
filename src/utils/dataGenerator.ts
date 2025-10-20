@@ -16,28 +16,48 @@ const products = [
   'Lamp', 'Chair', 'Table', 'Headphones', 'Watch'
 ];
 
-export const generateSalesData = (days: number = 90): SalesData[] => {
+export const generateSalesData = (startYear: number = 2020, endYear: number = 2025): SalesData[] => {
   const data: SalesData[] = [];
-  const endDate = new Date();
   
-  for (let i = 0; i < days; i++) {
-    const date = new Date(endDate);
-    date.setDate(date.getDate() - i);
-    
-    regions.forEach(region => {
-      categories.forEach(category => {
-        const sales = Math.floor(Math.random() * 10000) + 5000;
-        const profit = sales * (0.15 + Math.random() * 0.25);
+  // Generate data for each year from startYear to endYear
+  for (let year = startYear; year <= endYear; year++) {
+    // Generate data for each month (0-11)
+    for (let month = 0; month < 12; month++) {
+      // Skip future months in the current year
+      const now = new Date();
+      if (year === endYear && month > now.getMonth()) {
+        continue;
+      }
+      
+      // Generate multiple data points per month for more granular data
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      
+      // Generate data for each day of the month
+      for (let day = 1; day <= daysInMonth; day++) {
+        const date = new Date(year, month, day);
         
-        data.push({
-          date,
-          sales,
-          region,
-          category,
-          profit,
+        regions.forEach(region => {
+          categories.forEach(category => {
+            // Add some trend: sales grow ~10% per year
+            const yearMultiplier = 1 + ((year - startYear) * 0.1);
+            // Add seasonal variation (higher in Dec, lower in Feb)
+            const seasonalMultiplier = 1 + (Math.sin(month * Math.PI / 6) * 0.2);
+            
+            const baseSales = Math.floor(Math.random() * 10000) + 5000;
+            const sales = Math.floor(baseSales * yearMultiplier * seasonalMultiplier);
+            const profit = sales * (0.15 + Math.random() * 0.25);
+            
+            data.push({
+              date,
+              sales,
+              region,
+              category,
+              profit,
+            });
+          });
         });
-      });
-    });
+      }
+    }
   }
   
   return data;

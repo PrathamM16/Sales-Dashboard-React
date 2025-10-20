@@ -6,7 +6,8 @@ import {
   generateScatterData,
 } from '../utils/dataGenerator';
 
-export const initialSalesData = generateSalesData(90);
+// Generate 5 years of data from 2020 to 2025
+export const initialSalesData = generateSalesData(2020, 2025);
 export const initialProductData = generateProductData(15);
 export const initialRegionData = generateRegionData();
 export const initialCustomerData = generateCustomerData();
